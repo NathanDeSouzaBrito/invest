@@ -6,8 +6,10 @@
         "docker:up": "docker compose up --build",
         "docker:down": "docker compose down",
         "docker:logs": "docker compose logs -f",
-        "db:generate": "docker compose exec api npx prisma generate",
-        "db:migrate": "docker compose exec api npx prisma migrate dev",
-        "db:seed": "docker compose exec api npx prisma db seed"
+        "db:generate": "docker compose exec api npm run db:generate",
+        "db:migrate": "docker compose exec api npm run db:migrate",
+        "db:seed": "docker compose exec api npm run db:seed",
+        "db:setup": "docker compose exec api npm run db:setup",
+        "db:reset": "docker compose exec api npm run db:reset"
     }
 }

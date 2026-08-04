@@ -113,13 +113,17 @@ describe("ReviewInvitationsService", () => {
   });
 
   it("should reject an investment that is still active", async () => {
-    const invitation = createValidInvitation();
+    const validInvitation = createValidInvitation();
 
-    invitation.investment.status = InvestmentStatus.ACTIVE;
-    invitation.investment.closedAt = null as never;
-    invitation.investment.closureReason = null as never;
-
-    findUnique.mockResolvedValue(invitation);
+    findUnique.mockResolvedValue({
+      ...validInvitation,
+      investment: {
+        ...validInvitation.investment,
+        status: InvestmentStatus.ACTIVE,
+        closedAt: null,
+        closureReason: null,
+      },
+    });
 
     await expect(service.findByToken(validToken)).rejects.toBeInstanceOf(
       UnprocessableEntityException,

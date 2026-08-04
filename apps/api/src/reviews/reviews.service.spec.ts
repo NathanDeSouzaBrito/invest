@@ -3,6 +3,7 @@ import { PrismaService } from "../database/prisma.service";
 import { RatingCriterion, ReviewStatus } from "../generated/prisma/enums";
 import { ReviewInvitationsService } from "../review-invitations/review-invitations.service";
 import type { CreateReviewDto } from "./dto/create-review.dto";
+import { ReviewAttachmentsService } from "./review-attachments.service";
 import { ReviewsService } from "./reviews.service";
 
 type CreateReviewCall = {
@@ -26,6 +27,8 @@ describe("ReviewsService", () => {
   const findByToken = jest.fn();
   const updateMany = jest.fn();
   const createReview = jest.fn<Promise<CreatedReview>, [CreateReviewCall]>();
+  const storeAttachments = jest.fn().mockResolvedValue([]);
+  const removeAttachments = jest.fn().mockResolvedValue(undefined);
 
   const transactionClient = {
     reviewInvitation: {
@@ -49,6 +52,11 @@ describe("ReviewsService", () => {
     findByToken,
   } as unknown as ReviewInvitationsService;
 
+  const reviewAttachmentsServiceMock = {
+    store: storeAttachments,
+    remove: removeAttachments,
+  } as unknown as ReviewAttachmentsService;
+
   let service: ReviewsService;
 
   const token = "demo-review-token-9f0c7a5b2d4e8a1c";
@@ -67,7 +75,11 @@ describe("ReviewsService", () => {
   beforeEach(() => {
     jest.clearAllMocks();
 
-    service = new ReviewsService(prismaMock, invitationServiceMock);
+    service = new ReviewsService(
+      prismaMock,
+      invitationServiceMock,
+      reviewAttachmentsServiceMock,
+    );
 
     findByToken.mockResolvedValue({
       expiresAt: new Date(Date.now() + 60_000),

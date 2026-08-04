@@ -1,4 +1,4 @@
-import { Type, Transform } from "class-transformer";
+import { Transform, Type } from "class-transformer";
 import {
   Equals,
   IsBoolean,
@@ -14,21 +14,25 @@ import {
 } from "class-validator";
 
 export class CreateReviewRatingsDto {
+  @Type(() => Number)
   @IsInt()
   @Min(1)
   @Max(5)
   informationClarity!: number;
 
+  @Type(() => Number)
   @IsInt()
   @Min(1)
   @Max(5)
   platformUsability!: number;
 
+  @Type(() => Number)
   @IsInt()
   @Min(1)
   @Max(5)
   support!: number;
 
+  @Type(() => Number)
   @IsInt()
   @Min(1)
   @Max(5)

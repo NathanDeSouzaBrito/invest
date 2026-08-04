@@ -1,0 +1,25 @@
+:root {
+  /* Paleta inspirada na identidade visual da allu: grafite, verde e superfícies claras. */
+  --ink: #30313a;
+  --muted: #777986;
+  --muted-strong: #545662;
+  --line: #e6e7e9;
+  --soft-line: #f0f0f2;
+  --canvas: #fbfbfb;
+  --surface: #ffffff;
+  --surface-soft: #f6f7f7;
+  --navy: #2e2f37;
+  --navy-strong: #202127;
+  --blue: #087b43;
+  --blue-soft: #e6faee;
+  --green: #0c8b4a;
+  --green-soft: #e8faef;
+  --brand-bright: #48d78d;
+  --orange: #9a651b;
+  --orange-soft: #fff5e4;
+  --red: #b54246;
+  --red-soft: #fff1f2;
+  --focus-ring: rgb(12 139 74 / 28%);
+  --shadow-sm: 0 2px 5px rgb(33 34 40 / 5%);
+  --shadow-md: 0 12px 32px rgb(33 34 40 / 8%);
+}
