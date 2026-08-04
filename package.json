@@ -5,6 +5,9 @@
     "scripts": {
         "docker:up": "docker compose up --build",
         "docker:down": "docker compose down",
-        "docker:logs": "docker compose logs -f"
+        "docker:logs": "docker compose logs -f",
+        "db:generate": "docker compose exec api npx prisma generate",
+        "db:migrate": "docker compose exec api npx prisma migrate dev",
+        "db:seed": "docker compose exec api npx prisma db seed"
     }
 }

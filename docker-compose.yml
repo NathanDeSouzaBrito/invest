@@ -30,6 +30,7 @@ services:
       PORT: 3000
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@database:5432/${POSTGRES_DB}?schema=public
       FRONTEND_URL: http://localhost:${WEB_PORT}
+      DEMO_REVIEW_TOKEN: ${DEMO_REVIEW_TOKEN}
       CHOKIDAR_USEPOLLING: "true"
     ports:
       - "${API_PORT}:3000"

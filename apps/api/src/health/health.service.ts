@@ -13,6 +13,7 @@ export class HealthService {
       services: {
         database: 'up',
       },
+      arguments: 'Não grita',
     };
   }
 }
