@@ -25,3 +25,6 @@ Thumbs.db
 
 # Uploads
 uploads/
+
+# Prisma generated client
+apps/api/src/generated/prisma/

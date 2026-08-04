@@ -25,10 +25,11 @@ services:
     build:
       context: ./apps/api
       dockerfile: Dockerfile.dev
-    command: npm run start:dev
+    command: sh -c "npx prisma generate && npm run start:dev"
     environment:
       PORT: 3000
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@database:5432/${POSTGRES_DB}?schema=public
+      FRONTEND_URL: http://localhost:${WEB_PORT}
       CHOKIDAR_USEPOLLING: "true"
     ports:
       - "${API_PORT}:3000"

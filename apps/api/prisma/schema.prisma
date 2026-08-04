@@ -1,0 +1,150 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum InvestmentStatus {
+  ACTIVE
+  CLOSED
+}
+
+enum ClosureReason {
+  MATURITY
+  EARLY_REDEMPTION
+  OTHER
+}
+
+enum ReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum RatingCriterion {
+  INFORMATION_CLARITY
+  PLATFORM_USABILITY
+  SUPPORT
+  OVERALL_EXPERIENCE
+}
+
+enum ModerationDecision {
+  APPROVED
+  REJECTED
+}
+
+model Customer {
+  id          String       @id @default(uuid()) @db.Uuid
+  name        String       @db.VarChar(120)
+  email       String       @unique @db.VarChar(160)
+  createdAt   DateTime     @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime     @updatedAt @db.Timestamptz(3)
+  investments Investment[]
+}
+
+model FinancialProduct {
+  id          String       @id @default(uuid()) @db.Uuid
+  name        String       @db.VarChar(120)
+  category    String       @db.VarChar(80)
+  description String?      @db.VarChar(500)
+  createdAt   DateTime     @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime     @updatedAt @db.Timestamptz(3)
+  investments Investment[]
+}
+
+model Investment {
+  id            String           @id @default(uuid()) @db.Uuid
+  customerId    String           @db.Uuid
+  productId     String           @db.Uuid
+  amount        Decimal          @db.Decimal(15, 2)
+  startedAt     DateTime         @db.Timestamptz(3)
+  closedAt      DateTime?        @db.Timestamptz(3)
+  status        InvestmentStatus @default(ACTIVE)
+  closureReason ClosureReason?
+  createdAt     DateTime         @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime         @updatedAt @db.Timestamptz(3)
+
+  customer   Customer          @relation(fields: [customerId], references: [id])
+  product    FinancialProduct  @relation(fields: [productId], references: [id])
+  invitation ReviewInvitation?
+  review     Review?
+
+  @@index([customerId])
+  @@index([productId])
+  @@index([status])
+}
+
+model ReviewInvitation {
+  id           String    @id @default(uuid()) @db.Uuid
+  investmentId String    @unique @db.Uuid
+  tokenHash    String    @unique @db.Char(64)
+  expiresAt    DateTime  @db.Timestamptz(3)
+  usedAt       DateTime? @db.Timestamptz(3)
+  createdAt    DateTime  @default(now()) @db.Timestamptz(3)
+
+  investment Investment @relation(fields: [investmentId], references: [id])
+
+  @@index([expiresAt])
+}
+
+model Review {
+  id               String       @id @default(uuid()) @db.Uuid
+  investmentId     String       @unique @db.Uuid
+  comment          String       @db.VarChar(1000)
+  status           ReviewStatus @default(PENDING)
+  policyVersion    String       @db.VarChar(20)
+  policyAcceptedAt DateTime     @db.Timestamptz(3)
+  moderatedAt      DateTime?    @db.Timestamptz(3)
+  createdAt        DateTime     @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime     @updatedAt @db.Timestamptz(3)
+
+  investment        Investment         @relation(fields: [investmentId], references: [id])
+  ratings           ReviewRating[]
+  attachments       Attachment[]
+  moderationActions ModerationAction[]
+
+  @@index([status, createdAt])
+}
+
+model ReviewRating {
+  id        String          @id @default(uuid()) @db.Uuid
+  reviewId  String          @db.Uuid
+  criterion RatingCriterion
+  score     Int
+
+  review Review @relation(fields: [reviewId], references: [id])
+
+  @@unique([reviewId, criterion])
+  @@index([reviewId])
+}
+
+model Attachment {
+  id           String   @id @default(uuid()) @db.Uuid
+  reviewId     String   @db.Uuid
+  originalName String   @db.VarChar(255)
+  storageKey   String   @unique @db.VarChar(255)
+  mimeType     String   @db.VarChar(100)
+  sizeBytes    Int
+  createdAt    DateTime @default(now()) @db.Timestamptz(3)
+
+  review Review @relation(fields: [reviewId], references: [id])
+
+  @@index([reviewId])
+}
+
+model ModerationAction {
+  id          String             @id @default(uuid()) @db.Uuid
+  reviewId    String             @db.Uuid
+  moderatorId String             @db.VarChar(100)
+  decision    ModerationDecision
+  reason      String?            @db.VarChar(500)
+  createdAt   DateTime           @default(now()) @db.Timestamptz(3)
+
+  review Review @relation(fields: [reviewId], references: [id])
+
+  @@index([reviewId])
+}
