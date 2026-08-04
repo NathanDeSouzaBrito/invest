@@ -1,19 +1,21 @@
-# API
+## Enviar avaliação
 
-## Consultar convite
+`POST /api/review-invitations/:token/reviews`
 
-`GET /api/review-invitations/:token`
+### Corpo
 
-Retorna as informações de um investimento elegível para avaliação.
+- `comment`: texto entre 10 e 1000 caracteres;
+- `ratings`: quatro notas obrigatórias entre 1 e 5;
+- `policyAccepted`: deve ser `true`.
 
-### Possíveis respostas
+### Respostas
 
 | Status | Código | Situação |
 | --- | --- | --- |
-| 200 | - | Convite válido |
+| 201 | - | Avaliação enviada |
+| 400 | - | Corpo inválido |
+| 400 | POLICY_NOT_ACCEPTED | Política não aceita |
 | 404 | INVITATION_NOT_FOUND | Token inválido |
 | 409 | INVITATION_ALREADY_USED | Convite utilizado |
 | 410 | INVITATION_EXPIRED | Convite expirado |
-| 422 | INVESTMENT_NOT_ELIGIBLE | Investimento não encerrado |
-
-Dados pessoais do cliente não são retornados por este endpoint.
+| 422 | INVESTMENT_NOT_ELIGIBLE | Investimento não elegível |

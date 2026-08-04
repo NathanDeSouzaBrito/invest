@@ -1,0 +1,1 @@
+export const CURRENT_REVIEW_POLICY_VERSION = "1.0";
