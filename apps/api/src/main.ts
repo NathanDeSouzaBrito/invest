@@ -1,18 +1,18 @@
-import { NestFactory } from '@nestjs/core';
-import { ConfigService } from '@nestjs/config';
-import { AppModule } from './app.module';
+import { NestFactory } from "@nestjs/core";
+import { ConfigService } from "@nestjs/config";
+import { AppModule } from "./app.module";
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   const configService = app.get(ConfigService);
 
-  const port = configService.get<number>('PORT', 3000);
+  const port = configService.get<number>("PORT", 3000);
   const frontendUrl = configService.get<string>(
-    'FRONTEND_URL',
-    'http://localhost:5173',
+    "FRONTEND_URL",
+    "http://localhost:5173",
   );
 
-  app.setGlobalPrefix('api');
+  app.setGlobalPrefix("api");
 
   app.enableCors({
     origin: frontendUrl,
@@ -20,7 +20,7 @@ async function bootstrap() {
 
   app.enableShutdownHooks();
 
-  await app.listen(port, '0.0.0.0');
+  await app.listen(port, "0.0.0.0");
 }
 
 void bootstrap();

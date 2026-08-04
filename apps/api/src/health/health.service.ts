@@ -1,5 +1,5 @@
-import { Injectable } from '@nestjs/common';
-import { PrismaService } from '../database/prima.service';
+import { Injectable } from "@nestjs/common";
+import { PrismaService } from "../database/prisma.service";
 
 @Injectable()
 export class HealthService {
@@ -9,11 +9,11 @@ export class HealthService {
     await this.prisma.$queryRaw`SELECT 1`;
 
     return {
-      status: 'ok',
+      status: "ok",
       services: {
-        database: 'up',
+        database: "up",
       },
-      arguments: 'Não grita',
+      arguments: "Não grita",
     };
   }
 }
