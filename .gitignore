@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Builds
+dist/
+coverage/
+
+# Environment
+.env
+.env.local
+.env.*.local
+.env*
+!.env.example
+
+# Logs
+*.log
+
+# Editors
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Uploads
+uploads/
